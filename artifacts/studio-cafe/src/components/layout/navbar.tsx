@@ -3,7 +3,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { Coffee, Menu, X } from "lucide-react";
 import { Button } from "../ui/button";
 
-export function Navbar() {
+export function Navbar({ onReserve }: { onReserve?: () => void }) {
   const [isOpen, setIsOpen] = useState(false);
   const { scrollY } = useScroll();
   const bgOpacity = useTransform(scrollY, [0, 50], [0, 0.8]);
@@ -50,7 +50,7 @@ export function Navbar() {
               </motion.a>
             ))}
             <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.4 }}>
-              <Button className="rounded-full px-6 font-medium shadow-md">Reserve Table</Button>
+              <Button onClick={onReserve} className="rounded-full px-6 font-medium shadow-md">Reserve Table</Button>
             </motion.div>
           </nav>
 
@@ -82,7 +82,7 @@ export function Navbar() {
                 {link.name}
               </a>
             ))}
-            <Button className="w-full rounded-full mt-4">Reserve Table</Button>
+            <Button onClick={onReserve} className="w-full rounded-full mt-4">Reserve Table</Button>
           </div>
         </motion.div>
       )}

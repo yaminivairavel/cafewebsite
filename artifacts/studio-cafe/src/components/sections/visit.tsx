@@ -21,7 +21,7 @@ const info = [
   }
 ];
 
-export function VisitSection() {
+export function VisitSection({ onReserve }: { onReserve?: () => void }) {
   return (
     <section id="visit" className="py-28 relative overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-br from-[hsl(26,80%,96%)] to-transparent opacity-60 pointer-events-none" />
@@ -72,7 +72,7 @@ export function VisitSection() {
             ))}
 
             <div className="flex flex-wrap gap-3 pt-2">
-              <Button className="rounded-full gap-2 shadow-lg" size="lg">
+              <Button onClick={onReserve} className="rounded-full gap-2 shadow-lg" size="lg">
                 <CalendarCheck className="h-4 w-4" />
                 Reserve a Table
               </Button>

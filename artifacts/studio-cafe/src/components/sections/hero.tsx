@@ -3,7 +3,7 @@ import { HeroScene } from "../3d/hero-scene";
 import { Button } from "../ui/button";
 import { ArrowRight } from "lucide-react";
 
-export function Hero() {
+export function Hero({ onReserve }: { onReserve?: () => void }) {
   return (
     <section className="relative min-h-[100dvh] flex items-center justify-center overflow-hidden">
       <HeroScene />
@@ -42,12 +42,21 @@ export function Hero() {
             transition={{ delay: 0.6, duration: 0.5 }}
             className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4"
           >
-            <Button size="lg" className="rounded-full h-14 px-8 text-lg shadow-lg group w-full sm:w-auto">
+            <Button
+              size="lg"
+              className="rounded-full h-14 px-8 text-lg shadow-lg group w-full sm:w-auto"
+              onClick={() => document.getElementById("menu")?.scrollIntoView({ behavior: "smooth" })}
+            >
               Explore Menu
               <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
             </Button>
-            <Button size="lg" variant="outline" className="rounded-full h-14 px-8 text-lg glass-panel w-full sm:w-auto">
-              Gallery
+            <Button
+              size="lg"
+              variant="outline"
+              className="rounded-full h-14 px-8 text-lg glass-panel w-full sm:w-auto"
+              onClick={onReserve}
+            >
+              Reserve a Table
             </Button>
           </motion.div>
         </motion.div>
