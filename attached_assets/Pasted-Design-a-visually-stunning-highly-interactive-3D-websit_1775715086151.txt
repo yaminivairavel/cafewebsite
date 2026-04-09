@@ -1,0 +1,70 @@
+Design a visually stunning, highly interactive 3D website for
+Studio Cafe
+
+The website should feel like a dreamy, Instagrammable digital experience with soft aesthetics, playful animations, and modern UI.
+
+🎨 Style & Theme
+• Pastel color palette (blush pink, cream, soft brown, sage green)
+• Cozy, aesthetic café vibe with warm lighting
+• Use glassmorphism + subtle gradients
+• Add floating elements like coffee cups, cakes, sparkles
+• Instagram-worthy, Gen Z friendly design
+
+🧊 3D & Visual Effects
+• 3D café environment (tables, desserts, lights, plants)
+• Parallax scrolling with depth
+• Floating 3D food items (pizza, brownie, coffee, pasta)
+• Smooth camera transitions while scrolling
+• Hover-based 3D tilt effects on cards
+
+🖱️ Cursor Interactions
+• Custom cute cursor (like a mini coffee cup or heart)
+• Cursor leaves sparkles or soft trail
+• Hover = elements bounce / glow
+• Click = ripple or pop animation
+
+🔄 Micro Interactions & Animations
+• Toggle switches spin or flip in 3D
+• Buttons have soft bounce + glow
+• Menu cards rotate slightly on hover
+• Smooth page transitions (fade + slide + zoom)
+• Scroll-triggered animations (elements appear softly)
+
+📱 Sections to Include
+
+Hero Section
+• 3D animated café scene
+• Tagline: “Sip. Snap. Repeat.”
+• CTA button: “Explore Menu”
+About Section
+• Cozy description with aesthetic visuals
+• Highlight outdoor seating & ambience
+Menu Section (Interactive Cards)
+• Pizza 🍕
+• Sizzling Brownie 🍫
+• Hot Chocolate ☕
+• Pasta Alfredo 🍝
+• SC Classic Chicken Burger 🍔
+• Cards flip or expand on click
+Gallery
+• Instagram-style photo grid (330+ photos feel)
+• Hover = zoom + glow
+Reviews Section
+• Floating review bubbles
+• Animated star ratings (4.4⭐)
+Visit Us Section
+• Map integration
+• Address & contact details
+• “Reserve Table” CTA
+⚡ Functionality
+• Fully responsive (mobile-first)
+• Smooth scrolling
+• Fast loading
+• Live deployment ready
+• Integration with Zomato / EazyDiner links
+
+💫 Extra Details
+• Add subtle background music (lofi café vibes)
+• Include “Popular Times” animated graph
+• Add “Not too busy” live indicator
+• Time-based lighting (day/night mode)

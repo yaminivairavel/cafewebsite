@@ -1,0 +1,56 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "fKLqqEskFIDYYyN65N7es"
+uri = "file://artifacts/studio-cafe/public/images/menu-pizza.png"
+type = "image"
+title = "Artisan pizza cafe style"
+
+[[generated]]
+id = "jNW64yCdgR_L7UR_pjhui"
+uri = "file://artifacts/studio-cafe/public/images/menu-brownie.png"
+type = "image"
+title = "Sizzling brownie dessert"
+
+[[generated]]
+id = "MWEN5RDpA1Sdo3vdY5tZr"
+uri = "file://artifacts/studio-cafe/public/images/menu-hot-chocolate.png"
+type = "image"
+title = "Hot chocolate with marshmallows"
+
+[[generated]]
+id = "tD8V6FjLUGL81j5niVwS8"
+uri = "file://artifacts/studio-cafe/public/images/menu-pasta.png"
+type = "image"
+title = "Creamy pasta alfredo"
+
+[[generated]]
+id = "tzZg5ijjOMWlcb0-m78DQ"
+uri = "file://artifacts/studio-cafe/public/images/menu-burger.png"
+type = "image"
+title = "Classic chicken burger"
+
+[[generated]]
+id = "HjiMxus1P3yulSDqfJ6MP"
+uri = "file://artifacts/studio-cafe/public/images/gallery-latte.png"
+type = "image"
+title = "Beautiful latte art"
+
+[[generated]]
+id = "nLN8CgIIASHV_hdc91b5A"
+uri = "file://artifacts/studio-cafe/public/images/gallery-interior.png"
+type = "image"
+title = "Dreamy cafe interior"
+
+[[generated]]
+id = "wZsoZBrLiG3oFiMeXtKaF"
+uri = "file://artifacts/studio-cafe/public/images/gallery-outdoor.png"
+type = "image"
+title = "Cafe outdoor seating"
+
+[[generated]]
+id = "WdN0K12-86mHioazDrSs7"
+uri = "file://artifacts/studio-cafe/public/images/gallery-dessert.png"
+type = "image"
+title = "Pastel dessert display"

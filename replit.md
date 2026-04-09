@@ -16,6 +16,18 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - **API codegen**: Orval (from OpenAPI spec)
 - **Build**: esbuild (CJS bundle)
 
+## Artifacts
+
+### Studio Cafe (`artifacts/studio-cafe`)
+- **Type**: React + Vite (Frontend only)
+- **Preview path**: `/`
+- **Purpose**: Full landing website for Studio Cafe — dreamy, Gen Z aesthetic café
+- **Tech**: Framer Motion (animations), @react-three/fiber, @react-three/drei, GSAP, Tailwind CSS
+- **Fonts**: Playfair Display (serif), Outfit (sans)
+- **Theme**: Pastel palette — blush pink, cream, sage green, soft brown — with glassmorphism
+- **Sections**: Hero, About, Menu (5 items), Gallery, Reviews (4.4 stars), Visit Us + Popular Times, Footer
+- **Features**: Custom cursor, floating animated elements, day/night mode toggle, music player toggle, scroll-triggered animations
+
 ## Key Commands
 
 - `pnpm run typecheck` — full typecheck across all packages

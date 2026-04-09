@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Studio Cafe"
+version = "1.0.0"
+id = "artifacts/studio-cafe"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25565
+
+[services.development]
+run = "pnpm --filter @workspace/studio-cafe run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/studio-cafe", "run", "build" ]
+publicDir = "artifacts/studio-cafe/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25565"
+BASE_PATH = "/"
