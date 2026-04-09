@@ -8,3 +8,31 @@
 export interface HealthStatus {
   status: string;
 }
+
+export interface CreateReservationBody {
+  /** @minLength 1 */
+  name: string;
+  /** @minLength 1 */
+  phone: string;
+  /** @minLength 1 */
+  date: string;
+  /** @minLength 1 */
+  time: string;
+  /** @minimum 1 */
+  guests: number;
+}
+
+export interface Reservation {
+  id: number;
+  name: string;
+  phone: string;
+  date: string;
+  time: string;
+  guests: number;
+  status: string;
+  createdAt: string;
+}
+
+export interface ErrorResponse {
+  error: string;
+}

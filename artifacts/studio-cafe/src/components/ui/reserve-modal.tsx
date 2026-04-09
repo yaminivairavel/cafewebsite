@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, CalendarCheck, CheckCircle } from "lucide-react";
+import { X, CalendarCheck, CheckCircle, Loader2 } from "lucide-react";
 import { Button } from "./button";
+import { useCreateReservation } from "@workspace/api-client-react";
 
 interface ReserveModalProps {
   isOpen: boolean;
@@ -10,12 +11,25 @@ interface ReserveModalProps {
 
 export function ReserveModal({ isOpen, onClose }: ReserveModalProps) {
   const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [form, setForm] = useState({
     name: "",
     phone: "",
     date: "",
     time: "",
     guests: "2",
+  });
+
+  const { mutate: createReservation, isPending } = useCreateReservation({
+    mutation: {
+      onSuccess: () => {
+        setSubmitted(true);
+        setError(null);
+      },
+      onError: () => {
+        setError("Something went wrong. Please try again.");
+      },
+    },
   });
 
   const today = new Date().toISOString().split("T")[0];
@@ -26,11 +40,21 @@ export function ReserveModal({ isOpen, onClose }: ReserveModalProps) {
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    setSubmitted(true);
+    setError(null);
+    createReservation({
+      data: {
+        name: form.name,
+        phone: form.phone,
+        date: form.date,
+        time: form.time,
+        guests: parseInt(form.guests, 10) || 2,
+      },
+    });
   }
 
   function handleClose() {
     setSubmitted(false);
+    setError(null);
     setForm({ name: "", phone: "", date: "", time: "", guests: "2" });
     onClose();
   }
@@ -154,15 +178,26 @@ export function ReserveModal({ isOpen, onClose }: ReserveModalProps) {
                           onChange={handleChange}
                           className="w-full px-4 py-3 rounded-xl border border-border bg-white/60 dark:bg-black/30 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 transition"
                         >
-                          {["1","2","3","4","5","6","7","8+"].map(n => (
+                          {["1","2","3","4","5","6","7","8"].map(n => (
                             <option key={n} value={n}>{n} {n === "1" ? "guest" : "guests"}</option>
                           ))}
                         </select>
                       </div>
 
+                      {error && (
+                        <p className="text-sm text-destructive bg-destructive/10 px-4 py-2 rounded-xl">
+                          {error}
+                        </p>
+                      )}
+
                       <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-                        <Button type="submit" className="w-full rounded-xl h-12 text-base font-medium shadow-md mt-2">
-                          Confirm Reservation
+                        <Button
+                          type="submit"
+                          disabled={isPending}
+                          className="w-full rounded-xl h-12 text-base font-medium shadow-md mt-2 gap-2"
+                        >
+                          {isPending && <Loader2 className="h-4 w-4 animate-spin" />}
+                          {isPending ? "Saving..." : "Confirm Reservation"}
                         </Button>
                       </motion.div>
                     </form>
@@ -187,7 +222,7 @@ export function ReserveModal({ isOpen, onClose }: ReserveModalProps) {
                       Table for <strong>{form.guests}</strong> on <strong>{form.date}</strong> at <strong>{form.time}</strong>
                     </p>
                     <p className="text-muted-foreground text-sm mb-6">
-                      We'll send a confirmation to <strong>{form.phone}</strong> shortly.
+                      We'll confirm your booking at <strong>{form.phone}</strong> shortly.
                     </p>
                     <Button onClick={handleClose} variant="outline" className="rounded-xl px-8">
                       Done

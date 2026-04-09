@@ -14,3 +14,30 @@ import * as zod from "zod";
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * @summary Create a table reservation
+ */
+
+export const CreateReservationBody = zod.object({
+  name: zod.string().min(1),
+  phone: zod.string().min(1),
+  date: zod.string().min(1),
+  time: zod.string().min(1),
+  guests: zod.number().min(1),
+});
+
+/**
+ * @summary List all reservations
+ */
+export const ListReservationsResponseItem = zod.object({
+  id: zod.number(),
+  name: zod.string(),
+  phone: zod.string(),
+  date: zod.string(),
+  time: zod.string(),
+  guests: zod.number(),
+  status: zod.string(),
+  createdAt: zod.string(),
+});
+export const ListReservationsResponse = zod.array(ListReservationsResponseItem);

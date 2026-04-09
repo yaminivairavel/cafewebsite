@@ -6,4 +6,7 @@
  * OpenAPI spec version: 0.1.0
  */
 
+export * from "./createReservationBody";
+export * from "./errorResponse";
 export * from "./healthStatus";
+export * from "./reservation";
